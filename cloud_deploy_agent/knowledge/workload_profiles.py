@@ -2,6 +2,86 @@
 
 from __future__ import annotations
 
+ZERO_COST_BLUEPRINTS = {
+    "full_serverless_free": {
+        "name": "Full Serverless Stack ($0/mo)",
+        "description": "Complete app stack using only Cloudflare free tier — no credit card needed",
+        "monthly_cost": 0,
+        "components": {
+            "frontend": "Cloudflare Pages (unlimited sites, 500 builds/mo, global CDN)",
+            "api": "Cloudflare Workers (100K requests/day free)",
+            "database": "Cloudflare D1 (5GB SQLite, 5M reads/day)",
+            "storage": "Cloudflare R2 (10GB, zero egress fees)",
+            "kv_store": "Cloudflare KV (100K reads/day)",
+            "dns_ssl_cdn": "Cloudflare (always free)",
+        },
+        "best_for": "Static sites, JAMstack apps, lightweight APIs, hobby projects",
+        "limits": "Workers have 10ms CPU time (free), D1 is SQLite (not PostgreSQL)",
+        "handles_up_to": "~1,000 DAU easily",
+    },
+    "oracle_free_server": {
+        "name": "Oracle Cloud Free Server ($0/mo)",
+        "description": "Most powerful free tier — run anything on 4 ARM cores with 24GB RAM",
+        "monthly_cost": 0,
+        "components": {
+            "compute": "Oracle Cloud Ampere A1 (4 cores, 24GB RAM, 200GB storage — always free)",
+            "database": "Self-hosted PostgreSQL on the same server",
+            "cache": "Self-hosted Redis on the same server",
+            "app": "Docker Compose with your full stack",
+            "lb": "Oracle Free Load Balancer (10 Mbps)",
+            "bandwidth": "10TB/month outbound (free)",
+        },
+        "best_for": "Full-stack apps, Docker deployments, apps needing PostgreSQL/Redis, side projects",
+        "limits": "ARM-based (most frameworks work fine), single region, no SLA",
+        "handles_up_to": "~500-1,000 DAU depending on workload",
+    },
+    "supabase_vercel_free": {
+        "name": "Supabase + Vercel Free ($0/mo)",
+        "description": "Best free stack for Next.js / React apps with PostgreSQL",
+        "monthly_cost": 0,
+        "components": {
+            "frontend": "Vercel Hobby (100GB bandwidth, serverless functions, edge functions)",
+            "database": "Supabase Free (500MB PostgreSQL + Auth + Realtime + Storage)",
+            "auth": "Supabase Auth (50K MAU free)",
+            "storage": "Supabase Storage (1GB free) + Cloudflare R2 overflow",
+            "cdn": "Vercel Edge Network (global CDN included)",
+        },
+        "best_for": "Next.js SaaS apps, React apps, apps needing real-time subscriptions",
+        "limits": "Supabase pauses after 1 week inactivity (free tier), 500MB DB limit",
+        "handles_up_to": "~500 DAU",
+    },
+    "fly_railway_free": {
+        "name": "Fly.io / Railway Free ($0-5/mo)",
+        "description": "PaaS free tiers for containerized apps",
+        "monthly_cost": 0,
+        "components": {
+            "option_a": "Fly.io: 3 free shared VMs (256MB RAM each) + 3GB volume + 160GB bandwidth",
+            "option_b": "Railway: $5 free credit/month (no credit card) — runs any Docker container",
+            "database": "Fly.io Postgres (on free VM) or Railway managed PostgreSQL",
+        },
+        "best_for": "Docker-based apps, Python/Go/Rust backends, apps needing persistent connections",
+        "limits": "Small RAM on free tiers, Railway $5 credit can run out with heavy usage",
+        "handles_up_to": "~100-500 DAU",
+    },
+    "five_dollar_production": {
+        "name": "Production-Ready for $5/mo",
+        "description": "When free tiers aren't enough — the absolute cheapest reliable paid option",
+        "monthly_cost": 5,
+        "components": {
+            "compute": "Hetzner CAX11 ARM ($3.79/mo — 2 vCPU, 4GB RAM, 40GB SSD)",
+            "database": "Self-hosted PostgreSQL on same server",
+            "cache": "Self-hosted Redis on same server",
+            "cdn": "Cloudflare (free)",
+            "backups": "Hetzner snapshots ($0.60/mo for 20GB)",
+            "monitoring": "UptimeRobot free + Grafana Cloud free",
+        },
+        "best_for": "When you outgrow free tiers but want rock-bottom cost with full control",
+        "limits": "Single server (no HA), you manage everything, ARM-based",
+        "handles_up_to": "~2,000-5,000 DAU",
+    },
+}
+
+
 WORKLOAD_PROFILES = {
     "saas_web_app": {
         "name": "SaaS Web Application",

@@ -36,6 +36,8 @@ class DeploymentStrategy(str, Enum):
 
 
 class ScaleStage(str, Enum):
+    ZERO_COST = "zero_cost"
+    EARLY_ADOPTERS = "early_adopters"
     FREE_TIER = "free_tier"
     MVP = "mvp"
     GROWTH = "growth"

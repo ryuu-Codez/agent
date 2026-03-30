@@ -14,24 +14,49 @@ interface ScalingPlanProps {
 
 const DEFAULT_STAGES: ScalingStage[] = [
   {
-    name: 'Free Tier',
-    users: '0 - 500 DAU',
+    name: 'Zero Cost',
+    users: '0 users (pre-launch)',
     cost: '$0/mo',
-    description: 'Validate your idea with free resources',
+    description: 'Deploy for absolutely $0 — no credit card needed',
     infrastructure: [
-      'Oracle Cloud Free (4 ARM cores, 24GB RAM)',
-      'Cloudflare Pages + Workers (frontend + API)',
-      'Supabase Free (500MB PostgreSQL)',
+      'Cloudflare Pages + Workers + D1 + R2 (entire free stack)',
+      'OR Oracle Cloud Free (4 ARM cores, 24GB RAM forever)',
+      'Supabase Free (PostgreSQL + Auth + Realtime)',
+      'GitHub Actions (CI/CD, 2K min/mo free)',
+    ],
+  },
+  {
+    name: 'Early Adopters',
+    users: '1 - 50 DAU (~5 concurrent)',
+    cost: '$0/mo',
+    description: 'First real users — still completely free',
+    infrastructure: [
+      'Same $0 stack — free tiers handle 50 users easily',
+      'Add Sentry free (error tracking)',
+      'Add custom domain ($12/yr)',
+      'Automated backups via cron',
+    ],
+  },
+  {
+    name: 'Free Tier at Scale',
+    users: '50 - 500 DAU',
+    cost: '$0/mo',
+    description: 'Push free tiers to their limits before paying',
+    infrastructure: [
+      'Oracle Cloud Free (handles hundreds of users)',
+      'Cloudflare CDN + caching (reduce origin load)',
+      'Self-hosted PostgreSQL on Oracle Free (no size limit)',
+      'Redis on same free server for caching',
     ],
   },
   {
     name: 'MVP',
     users: '500 - 5K DAU',
     cost: '$15/mo',
-    description: 'First paid infrastructure for reliable production',
+    description: 'First paid tier for reliability and performance',
     infrastructure: [
       'Hetzner CX22 VPS ($4.49/mo)',
-      'Managed DB starter tier',
+      'Managed DB starter tier ($10/mo)',
       'Cloudflare CDN (free)',
     ],
   },

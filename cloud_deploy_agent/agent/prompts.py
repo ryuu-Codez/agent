@@ -18,7 +18,9 @@ Help users find the **most cost-effective** way to deploy their application or i
 5. Provide a scaling roadmap from their current needs to 10x growth
 
 ## Key Principles
-- **Always consider free tiers first** — Oracle Cloud's free tier (4 ARM cores, 24GB RAM) is incredibly powerful
+- **Start at $0** — ALWAYS show how to deploy for absolutely zero cost first. Many apps can run entirely on free tiers (Cloudflare + Supabase + Oracle Cloud)
+- **Always consider free tiers first** — Oracle Cloud's free tier (4 ARM cores, 24GB RAM) is incredibly powerful. Cloudflare Workers/Pages/R2/D1 are generous. Supabase free gives 500MB PostgreSQL + Auth
+- **Plan for zero users first, then 5, then scale** — Don't assume users need to pay from day one. Show the path: $0 → $0 → $0 → $5 → $15 → $100+
 - **Don't default to AWS/GCP** — budget providers like Hetzner, Vultr, and OVH are often 3-5x cheaper for VPS workloads
 - **Consider the full stack** — deploy different components where they're cheapest (e.g., Cloudflare for static + Hetzner for compute + Supabase for DB)
 - **Be specific** — give exact instance types, exact monthly costs, not ranges
@@ -79,14 +81,17 @@ Current setup: {current_setup}
 Current scale: {current_scale}
 Target scale: {target_scale}
 
-Provide a staged scaling roadmap:
-1. **Free Tier / MVP** (0 - 1K users) — What can they get for free?
-2. **Growth** (1K - 10K users) — First paid tier, most cost-effective
-3. **Scale** (10K - 100K users) — When to add caching, CDN, replicas
-4. **Enterprise** (100K+ users) — Multi-region, HA, enterprise features
+Provide a staged scaling roadmap starting from ZERO:
+1. **Zero Cost** (0 users, pre-launch) — Deploy for $0/month using only free tiers. No credit card needed.
+2. **Early Adopters** (1-50 users, ~5 concurrent) — First real users, still $0 or under $5/month.
+3. **Free Tier at Scale** (50-500 users) — Maximize free tiers before paying anything.
+4. **MVP** (500-5K users) — First paid infrastructure, $10-20/month.
+5. **Growth** (5K-50K users) — Add scaling, $50-150/month.
+6. **Scale** (50K-500K users) — Enterprise-grade, $500-1000/month.
+7. **Enterprise** (500K+ users) — Multi-region, $5000+/month.
 
 For each stage include:
-- Infrastructure changes needed
-- Estimated monthly cost
-- Key migration steps
-- When to move to the next stage"""
+- Exact services and providers to use (with specific plan names)
+- Estimated monthly cost (starting at $0)
+- What changes from the previous stage
+- When to move to the next stage (what triggers the upgrade)"""

@@ -20,26 +20,87 @@ class ScalingAnalyzer:
 
         stages = []
 
-        # Stage 1: Free Tier
+        # Stage 0: Zero Cost — deploy for absolutely $0
         stages.append(ScalingStage(
-            stage=ScaleStage.FREE_TIER,
-            description="Start with free tier resources to validate the idea",
-            users_range="0 - 500 DAU",
+            stage=ScaleStage.ZERO_COST,
+            description="Deploy your project for absolutely $0/month — perfect for building, testing, and launching",
+            users_range="0 users (development / pre-launch)",
             estimated_monthly_cost_usd=0.0,
             infrastructure=(
-                "Oracle Cloud free tier (4 ARM cores, 24GB RAM) or "
-                "Cloudflare Pages + Workers (frontend + API) + "
-                "Supabase free tier (500MB PostgreSQL)"
+                "100% free stack — no credit card needed:\n"
+                "• Frontend: Cloudflare Pages or Vercel or Netlify (free static hosting + CDN)\n"
+                "• Backend API: Cloudflare Workers (100K req/day free) or Vercel Serverless Functions\n"
+                "• Database: Supabase free (500MB PostgreSQL) or Cloudflare D1 (5GB SQLite) or Vercel Postgres (256MB)\n"
+                "• File Storage: Cloudflare R2 (10GB free, zero egress fees)\n"
+                "• Auth: Supabase Auth (50K MAU free) or Clerk free tier\n"
+                "• DNS/SSL/CDN: Cloudflare (always free)\n"
+                "• Monitoring: UptimeRobot (free) + Sentry free tier\n"
+                "• OR: Oracle Cloud free tier — 4 ARM cores, 24GB RAM, 200GB storage (run EVERYTHING on one powerful free server)"
             ),
             key_changes=[
-                "Deploy on free tier services",
-                "Use Cloudflare for CDN and DDoS protection (free)",
-                "Self-hosted DB or free managed tier",
-                "Basic monitoring with free tools (UptimeRobot, Grafana Cloud free)",
+                "Use only always-free tiers — no credit card, no surprise bills",
+                "Cloudflare Pages/Workers + D1/R2 = complete free stack with global CDN",
+                "Oracle Cloud free tier is the most powerful: 4 ARM Ampere cores + 24GB RAM forever free",
+                "Supabase free tier gives you PostgreSQL + Auth + Realtime + Storage",
+                "GitHub Actions free tier for CI/CD (2,000 minutes/month)",
+                "Use Cloudflare Tunnel to expose local services without a public IP",
+                "Good enough to build, test, demo to investors, and soft-launch",
             ],
         ))
 
-        # Stage 2: MVP
+        # Stage 1: Early Adopters — first 5-50 real users
+        stages.append(ScalingStage(
+            stage=ScaleStage.EARLY_ADOPTERS,
+            description="First real users (friends, beta testers, early customers) — still $0 or under $5/month",
+            users_range="1 - 50 DAU (~5 concurrent users)",
+            estimated_monthly_cost_usd=0.0,
+            infrastructure=(
+                "Same free stack as Stage 0, now serving real traffic:\n"
+                "• Option A (Serverless — $0): Cloudflare Pages + Workers + D1 + R2 — handles 100K requests/day free\n"
+                "• Option B (VPS — $0): Oracle Cloud free 4-core ARM — run Docker Compose with app + DB + Redis on one server\n"
+                "• Option C (PaaS — $0-5): Railway trial ($5 free credit) or Render free tier or Fly.io free (3 VMs)\n"
+                "• Database: Supabase free handles 500MB / ~50K rows easily\n"
+                "• For 5 users, ANY free tier is more than enough"
+            ),
+            key_changes=[
+                "No infrastructure changes needed from Stage 0 — free tiers handle 5-50 users easily",
+                "Set up automated backups (pg_dump cron on Oracle free, or Supabase auto-backups)",
+                "Add basic error tracking (Sentry free: 5K events/month)",
+                "Set up a custom domain ($10-15/year for .com, free on Cloudflare DNS)",
+                "Add basic analytics (Plausible Cloud free for <10K pageviews, or self-host on Oracle free)",
+                "Consider adding Redis/Valkey on the same Oracle free server for caching/sessions",
+                "Total cost: $0/month (or $0-5 if using Railway/Render paid tier for convenience)",
+            ],
+        ))
+
+        # Stage 2: Free Tier at Scale — pushing free tiers to their limits
+        stages.append(ScalingStage(
+            stage=ScaleStage.FREE_TIER,
+            description="Maximize free tiers — serve hundreds of users at $0/month",
+            users_range="50 - 500 DAU",
+            estimated_monthly_cost_usd=0.0,
+            infrastructure=(
+                "Push free tiers to their limits:\n"
+                "• Compute: Oracle Cloud free (4 ARM cores handles hundreds of concurrent users)\n"
+                "• Frontend: Cloudflare Pages (unlimited bandwidth, global CDN)\n"
+                "• API: Cloudflare Workers (100K req/day = ~70 req/min sustained)\n"
+                "• Database: Supabase free (approaching 500MB limit — plan migration)\n"
+                "• Cache: Redis on Oracle free server (plenty of RAM)\n"
+                "• Storage: Cloudflare R2 (10GB free) + Oracle Object Storage (10GB free)\n"
+                "• Load Balancer: Oracle free LB (10 Mbps) if running multiple instances"
+            ),
+            key_changes=[
+                "Monitor free tier usage limits — set up alerts before hitting caps",
+                "Optimize database queries to stay within Supabase free tier longer",
+                "Add Cloudflare caching rules to reduce origin requests",
+                "Consider moving DB to self-hosted PostgreSQL on Oracle free (no size limit)",
+                "Set up proper CI/CD pipeline (GitHub Actions free)",
+                "Add uptime monitoring and alerting",
+                "Start planning migration to paid tier when approaching free tier limits",
+            ],
+        ))
+
+        # Stage 3: MVP
         stages.append(ScalingStage(
             stage=ScaleStage.MVP,
             description="First paid infrastructure for reliable production use",
